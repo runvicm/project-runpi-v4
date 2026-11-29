@@ -14,16 +14,37 @@ export function meta() {
 }
 
 /**
- * Fecth development log
- * 
- * @returns devlogs
+ * Fetch homepage devlogs from the API, with a KV cache fallback.
+ *
+ * @returns devlogs (promise)
  */
 export function loader() {
-  const API_URL = env.API_URL;
+  const devlog = "devlog:homepage";
 
-  const devlogs = fetch(`${API_URL}/api/homepage/devlog`)
-    .then((res) => res.json());
-  
+  const devlogs = fetch(`${env.API_URL}/api/homepage/devlog`, {
+    signal: AbortSignal.timeout(3000), // give up after 3 seconds
+  })
+    .then(async (res) => {
+      if (!res.ok) throw new Error(`API error: ${res.status}`);
+      const data = await res.json();
+
+      // a failed save must NOT trigger the fallback
+      try {
+        await env.KV.put(devlog, JSON.stringify(data));
+      } catch {}
+
+      return data;
+    })
+    .catch(async () => {
+      // API down, error, or timeout: use the saved copy
+      try {
+        const cached = await env.KV.get(devlog, { type: "json" });
+        return cached ?? [];
+      } catch {
+        return [];
+      }
+    });
+
   return { devlogs };
 }
 

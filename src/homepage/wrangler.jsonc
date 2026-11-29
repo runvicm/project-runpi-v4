@@ -11,7 +11,8 @@
 		"API_URL": "https://api.projectrunpi.com",
 	},
 	"observability": {
-		"enabled": true
+		"enabled": true,
+		"redact_query_string": false
 	},
 	"upload_source_maps": true,
 	"routes": [
@@ -19,6 +20,12 @@
 			"pattern": "projectrunpi.com",
 			"custom_domain": true,
 			"zone_name": "projectrunpi.com"
+		}
+	],
+	"kv_namespaces": [
+		{
+			"binding": "KV",
+			"id": "3770abe903364a4c847d26b83a7ee290"
 		}
 	],
 	/**
