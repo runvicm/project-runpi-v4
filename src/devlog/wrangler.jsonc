@@ -18,7 +18,13 @@
 		{
 			"pattern": "devlog.projectrunpi.com",
 			"custom_domain": true,
-			"zone_name": "projectrunpi.com"
+			"zone_name": "projectrunpi.com",
+		}
+	],
+	"kv_namespaces": [
+		{
+			"binding": "KV",
+			"id": "3770abe903364a4c847d26b83a7ee290"
 		}
 	],
 	/**

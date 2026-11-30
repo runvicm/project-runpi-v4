@@ -26,23 +26,48 @@ export function meta() {
 }
 
 
-export function loader({request}: LoaderFunctionArgs) {
+export function loader({ request }: LoaderFunctionArgs) {
   const API_URL = env.API_URL;
   const url = new URL(request.url);
-  const page = url.searchParams.get("page") || 1;
+  const page = url.searchParams.get("page") || "1";
+  const key = `devlog:entries:page:${page}`; // one key per page
 
-  // List of devlog post with pagination
- const devlogData = fetch(`${API_URL}/api/devlog/entries?page=${page}`)
-  .then((res) => res.json() as Promise<{ data: DevLogProps[]; current_page: number; last_page: number; }>)
-  .then((result): DevlogDataProps => {
-    return {
-      devlogs: result.data,
-      currentPage: result.current_page,
-      totalPages: result.last_page,
-    };
-  });
-  
-  return { devlogData }
+  const devlogData = fetch(`${API_URL}/api/devlog/entries?page=${page}`, {
+    signal: AbortSignal.timeout(3000),
+  })
+    .then(async (res) => {
+      if (!res.ok) throw new Error(`API error: ${res.status}`);
+
+      const result = (await res.json()) as {
+        data: DevLogProps[];
+        current_page: number;
+        last_page: number;
+      };
+
+      const data: DevlogDataProps = {
+        devlogs: result.data,
+        currentPage: result.current_page,
+        totalPages: result.last_page,
+      };
+
+      // a failed save must NOT trigger the fallback
+      try {
+        await env.KV.put(key, JSON.stringify(data));
+      } catch {}
+
+      return data;
+    })
+    .catch(async () => {
+      try {
+        const cached = await env.KV.get<DevlogDataProps>(key, { type: "json" });
+        if (cached) return cached;
+      } catch {}
+
+      // no cache either: reject so your "Failed to load" UI still shows
+      throw new Error("API down and no cache");
+    });
+
+  return { devlogData };
 }
 
 

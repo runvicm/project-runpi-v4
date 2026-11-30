@@ -35,7 +35,7 @@ export default function Devlog() {
                     radius="xl"
                     leftSection={<IconPlugOff size={14} />}
                   >
-                    Server offline: Nov 12, 00:00 – Nov 16, 23:59 (GMT+8)
+                    Server is offline due to power lost.
                   </Badge>
                 </Center>
              

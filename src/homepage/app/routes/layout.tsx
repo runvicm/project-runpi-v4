@@ -5,10 +5,6 @@ import Footer from '~/components/Footer'
 import NavBar from '~/components/NavBar'
 
 
-export function loader() {
-  return { key: env.WEB3FORMS_KEY };
-}
-
 // Main Layout using app shell
 export default function Layout() {
   return (

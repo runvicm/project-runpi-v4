@@ -15,25 +15,42 @@ export interface DevlogTreeResponse {
 
 export function loader() {
   const API_URL = env.API_URL;
+  const treeKey = "devlog:tree";
 
-  // Today Status
-  const message = fetch(`${API_URL}/api/devlog/status`)
-    .then((res) => res.json());
+  // Today Status: unchanged
+  const message = fetch(`${API_URL}/api/devlog/status`).then((res) => res.json());
 
   // Side NavBar
-const devlog = fetch(`${API_URL}/api/devlog/tree`)
-  .then((res) => {
-    console.log("TREE FETCH FIRED", new Date().toISOString());
-    return res.json() as Promise<DevlogTreeResponse>;
-  });
+  const devlog = fetch(`${API_URL}/api/devlog/tree`, {
+    signal: AbortSignal.timeout(3000),
+  })
+    .then(async (res) => {
+      if (!res.ok) throw new Error(`API error: ${res.status}`);
+      const data = (await res.json()) as DevlogTreeResponse;
+
+      // a failed save must NOT trigger the fallback
+      try {
+        await env.KV.put(treeKey, JSON.stringify(data));
+      } catch {}
+
+      return data;
+    })
+    .catch(async () => {
+      try {
+        const cached = await env.KV.get<DevlogTreeResponse>(treeKey, {
+          type: "json",
+        });
+        if (cached) return cached;
+      } catch {}
+
+      // no cache either: reject so your "Failed to load" UI still shows
+      throw new Error("API down and no cache");
+    });
 
   // Filter the data
   const devlogTree = devlog.then((data) => data.devlogTree);
   const count = devlog.then((data) => data.count);
 
-
-
-  // Retunf to be use my useLoaderData()
   return { message, devlogTree, count };
 }
 

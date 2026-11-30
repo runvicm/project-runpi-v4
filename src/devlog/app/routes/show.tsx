@@ -10,6 +10,8 @@ import { createMeta } from "~/utils/seo";
 import type { Route } from "./+types/show";
 
 
+import { isRouteErrorResponse } from "react-router";
+
 export interface DevlogViewProps {
   title: string;
   slug: string;
@@ -26,18 +28,50 @@ export interface DevlogViewProps {
 
 export async function loader({ params }: LoaderFunctionArgs) {
   const API_URL = env.API_URL;
-
   const { slug } = params;
+  const key = `devlog:post:${slug}`; // one key per post
 
-  return fetch(`${API_URL}/api/devlog/entries/${slug}`)
-    .then((res) => res.json() as Promise<DevlogViewProps>)
-    .then((devlog) => ({ devlog }));
+  try {
+    const res = await fetch(`${API_URL}/api/devlog/entries/${slug}`, {
+      signal: AbortSignal.timeout(3000),
+    });
 
+    // post does not exist: show 404, do NOT use the cache
+    if (res.status === 404) {
+      throw new Response("Not found", { status: 404 });
+    }
+    if (!res.ok) throw new Error(`API error: ${res.status}`);
+
+    const devlog = (await res.json()) as DevlogViewProps;
+
+    // a failed save must NOT trigger the fallback
+    try {
+      await env.KV.put(key, JSON.stringify(devlog));
+    } catch {}
+
+    return { devlog };
+  } catch (error) {
+    // keep the 404 as it is
+    if (error instanceof Response) throw error;
+
+    // API down, error, or timeout: use the saved copy
+    try {
+      const cached = await env.KV.get<DevlogViewProps>(key, { type: "json" });
+      if (cached) return { devlog: cached };
+    } catch {}
+
+    // no cache either: your error page shows
+    throw error;
+  }
 }
 
 
 export function meta({ loaderData }: Route.MetaArgs) {
- const { devlog } = loaderData;
+  if (!loaderData) {
+    return [{ title: "Devlog | Post unavailable" }];
+  }
+
+  const { devlog } = loaderData;
 
   return createMeta({
     title: devlog.title,
@@ -47,6 +81,25 @@ export function meta({ loaderData }: Route.MetaArgs) {
     publishedAt: devlog.date_iso,
   });
 }
+
+export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
+  if (isRouteErrorResponse(error) && error.status === 404) {
+    return (
+      <Container size={1180} className={classes.gridwrapper}>
+        <Text c="red">Post not found.</Text>
+      </Container>
+    );
+  }
+
+  return (
+    <Container size={1180} className={classes.gridwrapper}>
+      <Text c="red">
+        Server is down and this post is not saved yet. Please try again later.
+      </Text>
+    </Container>
+  );
+}
+
 
 
 export default function Show() {
@@ -71,9 +124,13 @@ export default function Show() {
     <Suspense key={devlog.slug}  fallback={<DevlogViewSkeleton />}>
       <Await
         resolve={devlog}
+        errorElement={
+          <Container size={1180} className={classes.gridwrapper}>
+            <Text c="red">Server is down and this post is not saved yet. Please try again later.</Text>
+          </Container>
+        }
       >
         {(devlog) => (
-
           <Container size={680} className={classes.wrapper}>
             <Anchor component={Link} to="/" className={classes.backlink}>
               <IconArrowLeft size={12} /> all entries
