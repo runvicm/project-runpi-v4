@@ -8,46 +8,70 @@
       "settings": {
         // PHP
         "php.validate.executablePath": "/usr/local/bin/php",
-
         // Editor defaults
         "editor.tabSize": 2,
+        "editor.insertSpaces": true,
         "editor.formatOnSave": true,
-        "[typescript]":      { "editor.tabSize": 2, "editor.insertSpaces": true },
-        "[typescriptreact]": { "editor.tabSize": 2, "editor.insertSpaces": true },
-        "[javascript]":      { "editor.tabSize": 2, "editor.insertSpaces": true },
-        "[javascriptreact]": { "editor.tabSize": 2, "editor.insertSpaces": true },
-        "[php]":             { "editor.tabSize": 4, "editor.insertSpaces": true },
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
         "terminal.integrated.defaultProfile.linux": "bash",
-
-        // Disable inline AI suggestions
-        "editor.inlineSuggest.enabled": false,
-        "github.copilot.enable": { "*": false },
-
-        // CSS — defer to Tailwind (web only)
+        // Per-language formatters
+        "[typescript]": {
+          "editor.defaultFormatter": "esbenp.prettier-vscode"
+        },
+        "[typescriptreact]": {
+          "editor.defaultFormatter": "esbenp.prettier-vscode"
+        },
+        "[javascript]": {
+          "editor.defaultFormatter": "esbenp.prettier-vscode"
+        },
+        "[javascriptreact]": {
+          "editor.defaultFormatter": "esbenp.prettier-vscode"
+        },
+        "[json]": {
+          "editor.defaultFormatter": "esbenp.prettier-vscode"
+        },
+        "[jsonc]": {
+          "editor.defaultFormatter": "esbenp.prettier-vscode"
+        },
+        "[css]": {
+          "editor.defaultFormatter": "esbenp.prettier-vscode"
+        },
+        "[php]": {
+          "editor.tabSize": 4,
+          "editor.defaultFormatter": "bmewburn.vscode-intelephense-client"
+        },
+        // ESLint: lint fixes only, no formatting
+        "eslint.format.enable": false,
+        "editor.codeActionsOnSave": {
+          "source.fixAll.eslint": "explicit"
+        },
+        // CSS / Tailwind
         "css.validate": false,
         "scss.validate": false,
         "less.validate": false,
-        "anseki.vscode-color": true,
         "color-highlight.markerType": "dot-before",
         "color-highlight.matchWords": true,
-
-
-        // Tailwind class detection in clsx/cn helpers
         "tailwindCSS.experimental.classRegex": [
-          ["clsx\\(([^)]*)\\)", "(?:'|\"|`)([^']*)(?:'|\"|`)"],
-          ["cn\\(([^)]*)\\)",   "(?:'|\"|`)([^']*)(?:'|\"|`)"]
+          [
+            "clsx\\(([^)]*)\\)",
+            "(?:'|\"|`)([^']*)(?:'|\"|`)"
+          ],
+          [
+            "cn\\(([^)]*)\\)",
+            "(?:'|\"|`)([^']*)(?:'|\"|`)"
+          ]
         ]
-
       },
       "extensions": [
-        "bmewburn.vscode-intelephense-client", // PHP IntelliSense
-        "bradlc.vscode-tailwindcss",           // Tailwind CSS IntelliSense
-        "esbenp.prettier-vscode",              // Formatter
-        "dbaeumer.vscode-eslint",              // JS/TS linter
-        "naumovs.color-highlight",             // Color previews
-        "mikestead.dotenv",                    // .env syntax highlighting
-        "humao.rest-client",                   // HTTP testing for your API
-        "dsznajder.es7-react-js-snippets"      // React snippets (rfc)
+        "bmewburn.vscode-intelephense-client",
+        "bradlc.vscode-tailwindcss",
+        "esbenp.prettier-vscode",
+        "dbaeumer.vscode-eslint",
+        "naumovs.color-highlight",
+        "mikestead.dotenv",
+        "humao.rest-client",
+        "dsznajder.es7-react-js-snippets",
+        "laravel.vscode-laravel"
       ]
     }
   }
