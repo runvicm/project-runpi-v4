@@ -1,19 +1,38 @@
-import { Anchor, Badge, Box, Card, Center, Container, Flex, Group, Paper, SimpleGrid, Skeleton, Stack, Text, Title } from '@mantine/core'
-import { IconArrowRight, IconCalendarEvent, IconEye, IconPlugOff } from '@tabler/icons-react';
-import { Await, useLoaderData } from 'react-router';
-import { getTagColor } from '~/utils/getTagColor';
+import {
+  Anchor,
+  Badge,
+  Box,
+  Card,
+  Center,
+  Container,
+  Flex,
+  Group,
+  Paper,
+  SimpleGrid,
+  Skeleton,
+  Stack,
+  Text,
+  Title,
+} from "@mantine/core";
+import {
+  IconArrowRight,
+  IconCalendarEvent,
+  IconEye,
+  IconPlugOff,
+} from "@tabler/icons-react";
+import { Await, useLoaderData } from "react-router";
+import { getTagColor } from "~/utils/getTagColor";
 
 export default function Devlog() {
-  const { devlogs } = useLoaderData<{devlogs: DevLogProps[]}>();
+  const { devlogs } = useLoaderData<{ devlogs: DevLogProps[] }>();
 
   return (
     <Paper py={100} variant="devlog">
-      <Container size={1280} >
-        
+      <Container size={1280}>
         <Box py={60}>
           {/* Section Header */}
           <Box ta="center" mb={50}>
-            <Title order={2} c="teal.9" fw={800} style={{ fontSize: '2.5rem' }}>
+            <Title order={2} c="teal.9" fw={800} style={{ fontSize: "2.5rem" }}>
               Latest Updates
             </Title>
             <Text c="dimmed" mt="sm" size="lg">
@@ -38,10 +57,10 @@ export default function Devlog() {
                     Server is offline due to power lost.
                   </Badge>
                 </Center>
-             
+
                 <SimpleGrid cols={{ base: 1, md: 3 }} spacing="lg">
                   {Array.from({ length: 3 }).map((_, i) => (
-                    <SkeletonCard key={i}/>
+                    <SkeletonCard key={i} />
                   ))}
                 </SimpleGrid>
               </>
@@ -54,19 +73,18 @@ export default function Devlog() {
                     <DevlogCard key={index} log={log} />
                   ))}
                 </SimpleGrid>
-              )
+              );
             }}
           />
         </Box>
       </Container>
     </Paper>
-  )
+  );
 }
 
 /**
  * TO DO: seperate this later as app evolve
  */
-
 
 export interface DevLogProps {
   title: string;
@@ -81,50 +99,46 @@ export interface DevLogProps {
   url: string;
 }
 
-
 /**
  * @param log Checks props
- *  
- * @returns 
+ *
+ * @returns
  */
 function DevlogCard({ log }: { log: DevLogProps }) {
   return (
-    <Card 
-      radius="md" 
+    <Card
+      radius="md"
       padding="lg"
       bg="#1c2533"
-      h="100%" 
-      style={{ 
-        display: 'flex', 
-        flexDirection: 'column',
+      h="100%"
+      style={{
+        display: "flex",
+        flexDirection: "column",
       }}
     >
       {/* Top Row: Date and Tags */}
       <Flex justify="space-between" align="center" mb="md">
         <Group gap={6} c="gray.5">
           <IconCalendarEvent size={16} />
-          <Text
-            size="xs"
-            style={{ transform: 'translateY(0.5px)'}}
-          >
+          <Text size="xs" style={{ transform: "translateY(0.5px)" }}>
             {log.published_at}
           </Text>
         </Group>
-        
+
         <Group gap={6}>
           {log.tags.map((tag) => {
             return (
-              <Badge 
-                key={tag.slug} 
+              <Badge
+                key={tag.slug}
                 color={getTagColor(tag.slug)}
-                variant='outline'
-                radius="sm" 
+                variant="outline"
+                radius="sm"
                 size="sm"
-                style={{ textTransform: 'lowercase' }}
+                style={{ textTransform: "lowercase" }}
               >
-              #{tag.slug}
-            </Badge>
-            )
+                #{tag.slug}
+              </Badge>
+            );
           })}
         </Group>
       </Flex>
@@ -134,13 +148,7 @@ function DevlogCard({ log }: { log: DevLogProps }) {
         {log.title}
       </Text>
 
-      <Text 
-        size="sm" 
-        c="gray.5" 
-        mt="sm" 
-        lh={1.6} 
-        lineClamp={3}
-      >
+      <Text size="sm" c="gray.5" mt="sm" lh={1.6} lineClamp={3}>
         {log.overview}
       </Text>
 
@@ -148,29 +156,26 @@ function DevlogCard({ log }: { log: DevLogProps }) {
       <Group justify="space-between" mt="auto" pt="xl">
         <Group gap={6} align="center" c="gray.5">
           <IconEye size={16} />
-          <Text size="sm" lh={1} style={{ transform: 'translateY(0.5px)'}}>{log.view_count}</Text>
+          <Text size="sm" lh={1} style={{ transform: "translateY(0.5px)" }}>
+            {log.view_count}
+          </Text>
         </Group>
 
         <Anchor href={`https://devlog.projectrunpi.com/view/${log.slug}`}>
-          <Flex
-            gap="xs"
-            justify="flex-start"
-            align="center"
-          >
+          <Flex gap="xs" justify="flex-start" align="center">
             <Text size="sm">Read more</Text>
             <IconArrowRight size={14} />
           </Flex>
         </Anchor>
       </Group>
     </Card>
-  )
+  );
 }
 
-
 function SkeletonCard() {
-    return (
-       <div data-mantine-color-scheme="dark">
-      <Card radius="lg" p="lg" bg="#1c2533" h="100%" withBorder >
+  return (
+    <div data-mantine-color-scheme="dark">
+      <Card radius="lg" p="lg" bg="#1c2533" h="100%" withBorder>
         <Stack gap="md">
           {/* Top row: date icon + tags */}
           <Group justify="space-between" align="center">
@@ -184,20 +189,20 @@ function SkeletonCard() {
               <Skeleton height={20} width={48} radius="xl" />
             </Group>
           </Group>
- 
+
           {/* Title (2 lines) */}
           <Stack gap={8}>
             <Skeleton height={18} width="90%" radius="sm" />
             <Skeleton height={18} width="55%" radius="sm" />
           </Stack>
- 
+
           {/* Description (3 lines) */}
           <Stack gap={8}>
             <Skeleton height={12} width="100%" radius="sm" />
             <Skeleton height={12} width="97%" radius="sm" />
             <Skeleton height={12} width="70%" radius="sm" />
           </Stack>
- 
+
           {/* Footer: views + read more */}
           <Group justify="space-between" align="center" mt="xs">
             <Group gap={6}>
@@ -209,7 +214,5 @@ function SkeletonCard() {
         </Stack>
       </Card>
     </div>
-
   );
-
 }

@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Model;
 
 
@@ -14,6 +15,11 @@ use Illuminate\Database\Eloquent\Model;
     'time',
     'venue',
     'status'
+])]
+#[Hidden([
+    'id',
+    'created_at',
+    'updated_at',
 ])]
 class OtakuEvent extends Model
 {

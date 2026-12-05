@@ -1,8 +1,22 @@
-import { useState } from 'react';
+import { Suspense, use, useState } from 'react';
 import type { Route } from './+types/home';
-import EventCard from './_events/EventCard';
 import EventList from './_events/EventList';
-import { EVENTS } from './_events/EVENTS';
+import { env } from 'cloudflare:workers';
+import { useLoaderData } from 'react-router';
+
+type OtakuEvent = {
+  name: string;
+  slug: string;
+  start_date: string;
+  end_date: string;
+  time: string;
+  venue: string;
+  status: string;
+  tags: string[];
+};
+
+type MonthGroup = { month: string; eventlist: OtakuEvent[] };
+export type YearGroup = { year: number; months: MonthGroup[] };
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -11,18 +25,97 @@ export function meta({}: Route.MetaArgs) {
   ];
 }
 
+export function loader() {
+  const otakulist = 'event:otaku:list';
+
+  const eventlist = fetch(`${env.API_URL}/api/event/list`, {
+    signal: AbortSignal.timeout(3000), // give up after 3 seconds
+  })
+    .then(async (res) => {
+      if (!res.ok) throw new Error(`API error: ${res.status}`);
+      const data = await res.json();
+
+      // a failed save must NOT trigger the fallback
+      try {
+        await env.KV.put(otakulist, JSON.stringify(data));
+      } catch {}
+
+      return data;
+    })
+    .catch(async () => {
+      // API down, error, or timeout: use the saved copy
+      try {
+        const cached = await env.KV.get(otakulist, { type: 'json' });
+        return cached ?? [];
+      } catch {
+        return [];
+      }
+    });
+
+  return { eventlist };
+}
+
+// export async function loader() {
+//   const otakulist = 'event:otaku:list';
+
+//   let eventlist;
+//   try {
+//     const res = await fetch(`${env.API_URL}/api/event/list`, {
+//       signal: AbortSignal.timeout(3000), // give up after 3 seconds
+//     });
+//     if (!res.ok) throw new Error(`API error: ${res.status}`);
+//     eventlist = await res.json();
+
+//     // a failed save must NOT trigger the fallback
+//     try {
+//       await env.KV.put(otakulist, JSON.stringify(eventlist));
+//     } catch {}
+//   } catch {
+//     // API down, error, or timeout: use the saved copy
+//     try {
+//       eventlist = (await env.KV.get(otakulist, { type: 'json' })) ?? [];
+//     } catch {
+//       eventlist = [];
+//     }
+//   }
+
+//   return { eventlist };
+// }
+
 export default function Home() {
+  const { eventlist } = useLoaderData<{ eventlist: Promise<YearGroup[]> }>();
+
+  return (
+    <>
+      <section className="flex flex-col gap-4 pt-8 pb-4">
+        <p className="text-sm font-medium text-(--color-primary)">
+          Anime x Cosplay x Games x Pop Culture · PH
+        </p>
+        <h1 className="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+          Every meetup, year by year.
+        </h1>
+      </section>
+
+      <Suspense fallback={<p>Loading events...</p>}>
+        <HomeContent eventlist={eventlist} />
+      </Suspense>
+    </>
+  );
+}
+
+function HomeContent({ eventlist }: { eventlist: Promise<YearGroup[]> }) {
+  const events = use(eventlist);
   const [selectedTag, setSelectedTag] = useState<string | null>(null);
 
   const ALL_YEARS = [
-    ...new Set((EVENTS ?? []).flatMap((year) => year.year ?? [])),
+    ...new Set((events ?? []).flatMap((year) => year.year ?? [])),
   ];
 
   const ALL_TAGS = [
     ...new Set(
-      (EVENTS ?? []).flatMap((yearItem) =>
+      events.flatMap((yearItem) =>
         (yearItem.months ?? []).flatMap((m) =>
-          (m.events ?? []).flatMap((ev) => ev.tags ?? [])
+          (m.eventlist ?? []).flatMap((ev) => ev.tags ?? [])
         )
       )
     ),
@@ -30,14 +123,7 @@ export default function Home() {
 
   return (
     <>
-      <section className="flex flex-col gap-4 py-8">
-        <p className="text-sm font-medium text-(--color-primary)">
-          Anime x Cosplay x Games x Pop Culture · PH
-        </p>
-        <h1 className="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
-          Every meetup, year by year.
-        </h1>
-
+      <section className="flex flex-col gap-4 pb-8">
         <nav className="flex flex-wrap gap-2" aria-label="Years">
           {ALL_YEARS.map((year) => (
             <a
