@@ -18,7 +18,14 @@ class OtakuEventInfolist
                 TextEntry::make('end_date')
                     ->date(),
                 TextEntry::make('time'),
-                TextEntry::make('venue'),
+                TextEntry::make('location.name')
+                    ->label('Venue')
+                    ->state(fn($record) => collect([
+                        $record->location?->name,
+                        $record->location?->address,
+                        $record->location?->city,
+                        $record->location?->province,
+                    ])->filter()->implode(', ')),
                 TextEntry::make('status'),
                 TextEntry::make('created_at')
                     ->dateTime()

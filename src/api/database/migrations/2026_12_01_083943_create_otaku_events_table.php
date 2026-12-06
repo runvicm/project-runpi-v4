@@ -18,10 +18,10 @@ return new class extends Migration
             $table->date('start_date');
             $table->date('end_date');            // same as start_date for a one-day event
             $table->string('time');              // display text, e.g. "11am – 8pm"
-            $table->string('venue');
+            $table->string('hall')->nullable();
+            $table->foreignId('location_id')->constrained();
             $table->string('status')->default('pending');  // pending, published, rejected
             $table->timestamps();
-
             $table->index('start_date');
             $table->index('status');
         });

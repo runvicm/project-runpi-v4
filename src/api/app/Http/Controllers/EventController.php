@@ -27,7 +27,7 @@ class EventController extends Controller
                             'start_date' => $e->start_date,
                             'end_date' => $e->end_date,
                             'time' => $e->time,
-                            'venue' => $e->venue,
+                            'venue' => $e->location?->name,
                             'status' => $e->status,
                             'tags' => $e->tags->pluck('name')->values(),
                         ])->values(),

@@ -29,8 +29,21 @@ class OtakuEventForm
                     ->required(),
                 TextInput::make('time')
                     ->required(),
-                TextInput::make('venue')
+                TextInput::make('hall')
                     ->required(),
+                Select::make('location_id')
+                    ->relationship('location', 'name')
+                    ->searchable()
+                    ->preload()
+                    ->required()
+                    ->createOptionForm([
+                        TextInput::make('name')->required(),
+                        TextInput::make('address'),
+                        TextInput::make('city'),
+                        TextInput::make('province'),
+                        TextInput::make('latitude')->numeric()->required()->minValue(-90)->maxValue(90),
+                        TextInput::make('longitude')->numeric()->required()->minValue(-180)->maxValue(180),
+                    ]),
                 Select::make('tags')
                     ->relationship('tags', 'name')
                     ->multiple()
@@ -45,9 +58,14 @@ class OtakuEventForm
                             ->required()
                             ->unique(ignoreRecord: true),
                     ]),
-                TextInput::make('status')
-                    ->required()
-                    ->default('pending'),
+                Select::make('status')
+                    ->options([
+                        'pending' => 'Pending',
+                        'active' => 'Active',
+                        'cancel' => 'Cancel',
+                    ])
+                    ->default('pending')
+                    ->required(),
             ]);
     }
 }

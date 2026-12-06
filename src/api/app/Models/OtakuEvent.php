@@ -13,7 +13,8 @@ use Illuminate\Database\Eloquent\Model;
     'start_date',
     'end_date',
     'time',
-    'venue',
+    'hall',
+    'location_id',
     'status'
 ])]
 #[Hidden([
@@ -23,6 +24,12 @@ use Illuminate\Database\Eloquent\Model;
 ])]
 class OtakuEvent extends Model
 {
+
+    public function location()
+    {
+        return $this->belongsTo(Location::class);
+    }
+
     public function tags()
     {
         return $this->belongsToMany(
