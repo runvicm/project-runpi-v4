@@ -64,7 +64,7 @@ export function DayAndWeekday(startStr: string, endStr: string) {
 
   const end = parseLocalDate(endStr);
   const endDay = String(end.getDate()).padStart(2, '0');
-  const endDayPlain = end.getDate(); // no leading zero
+  const endDayPlain = end.getDate();
   const endMo = end.toLocaleDateString('en-US', { month: 'short' });
   const endWk = end.toLocaleDateString('en-US', { weekday: 'short' });
 

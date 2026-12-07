@@ -15,13 +15,22 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->string('slug')->unique();
+
             $table->date('start_date');
             $table->date('end_date');            // same as start_date for a one-day event
             $table->string('time');              // display text, e.g. "11am – 8pm"
             $table->string('hall')->nullable();
+
+            // Details
+            $table->string('summary')->nullable();        // "[One-line summary]"
+            $table->text('description')->nullable();      // About
+            $table->string('price')->nullable();          // text: "Free", "₱500 – ₱1,500"
+            $table->string('ticket_url')->nullable();     // "Get tickets" button
+
             $table->foreignId('location_id')->constrained();
             $table->string('status')->default('pending');  // pending, published, rejected
             $table->timestamps();
+
             $table->index('start_date');
             $table->index('status');
         });

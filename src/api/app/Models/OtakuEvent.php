@@ -14,6 +14,10 @@ use Illuminate\Database\Eloquent\Model;
     'end_date',
     'time',
     'hall',
+    'summary',
+    'description',
+    'price',
+    'ticket_url',
     'location_id',
     'status'
 ])]

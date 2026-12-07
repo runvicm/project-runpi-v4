@@ -66,8 +66,8 @@ export default function EventList({
                       return (
                         <Link
                           key={event.slug}
-                          to="#"
-                          // to={`/events/${event.slug}`}
+                          // to="#"
+                          to={`/events/${event.slug}`}
                           className={`ev flex items-center gap-4 border-b border-neutral-200 py-4 ${getCountdown(event.start_date, event.end_date).live ? 'live' : ''}`}
                         >
                           <div className="min-w-0 flex-1">
