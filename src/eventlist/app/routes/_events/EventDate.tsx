@@ -85,3 +85,35 @@ export function DayAndWeekday(startStr: string, endStr: string) {
     weekday: `${startWk}–${endWk}`,
   };
 }
+
+export function EventDateText(startStr: string, endStr: string) {
+  const start = parseLocalDate(startStr);
+
+  // Same day: "Sunday, Dec 6, 2026"
+  if (endStr === startStr) {
+    return start.toLocaleDateString('en-US', {
+      weekday: 'long',
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric',
+    });
+  }
+
+  // Multi-day: start and end only
+  const end = parseLocalDate(endStr);
+  const short: Intl.DateTimeFormatOptions = {
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric',
+  };
+
+  const crossesYear = start.getFullYear() !== end.getFullYear();
+
+  const startText =
+    start.toLocaleDateString('en-US', short) +
+    (crossesYear ? `, ${start.getFullYear()}` : '');
+  const endText =
+    end.toLocaleDateString('en-US', short) + `, ${end.getFullYear()}`;
+
+  return `${startText} – ${endText}`;
+}

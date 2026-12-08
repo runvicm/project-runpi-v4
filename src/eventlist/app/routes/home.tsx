@@ -4,13 +4,14 @@ import EventList from './_events/EventList';
 import { env } from 'cloudflare:workers';
 import { useLoaderData } from 'react-router';
 
-type OtakuEvent = {
+export type OtakuEvent = {
   name: string;
   slug: string;
   start_date: string;
   end_date: string;
   time: string;
   venue: string;
+
   status: string;
   tags: string[];
 };

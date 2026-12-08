@@ -66,7 +66,7 @@ class OtakuEventForm
                     ]),
                 Section::make('Ticker Innfo')
                     ->schema([
-                        TextInput::make('price'),
+                        TextArea::make('price'),
                         TextInput::make('ticket_url')->url(),
                     ]),
                 Select::make('tags')
