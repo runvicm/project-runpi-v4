@@ -12,6 +12,7 @@ import {
 } from '@tabler/icons-react';
 import { TagColor } from './_events/TagColor';
 import { createCalendarLink } from './_events/AddToCalendar';
+import ClientMap from './ClientMap';
 
 type OtakuEvent = {
   title: string;
@@ -29,6 +30,9 @@ type OtakuEvent = {
   ticket_link?: string;
   status: string;
   tags: string[];
+
+  latitude: string;
+  longitude: string;
 };
 
 export async function loader({ params }: LoaderFunctionArgs) {
@@ -78,7 +82,7 @@ export default function Details({ loaderData }: Route.MetaArgs) {
   return (
     <Suspense fallback={<p>Loading events...</p>}>
       <article id="event-detail" className="scroll-mt-4 pb-16">
-        <a href="#y2026" className="btn btn-ghost btn-sm -ml-3 mb-4">
+        <a href="/" className="btn btn-ghost btn-sm -ml-3 mb-4">
           ← All events
         </a>
         <div className="flex flex-wrap gap-1.5">
@@ -189,7 +193,13 @@ export default function Details({ loaderData }: Route.MetaArgs) {
 
         <h2 className="mt-8 text-lg font-semibold">Location</h2>
         <div className="mt-3 grid h-80 place-items-center rounded-xl border border-dashed border-neutral-300 text-neutral-500">
-          [Map]
+          <ClientMap
+            position={[
+              Number(otakuEvent.latitude),
+              Number(otakuEvent.longitude),
+            ]}
+            venueName={venueName}
+          />
         </div>
 
         {/* <div className="mt-8 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-neutral-200 bg-white p-4">

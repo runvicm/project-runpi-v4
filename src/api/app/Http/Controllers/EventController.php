@@ -63,6 +63,8 @@ class EventController extends Controller
                 $otakuEvent->location->province,
             ])),
             'tags' => $otakuEvent->tags->pluck('name')->values(),
+            'latitude'      => $otakuEvent->location->latitude,
+            'longitude'      => $otakuEvent->location->longitude,
 
             ...(filled($otakuEvent->price) ? ['price' => $otakuEvent->price] : []),
             ...(filled($otakuEvent->ticket_url) ? ['ticket_url' => $otakuEvent->ticket_url] : []),
