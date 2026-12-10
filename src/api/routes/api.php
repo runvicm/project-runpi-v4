@@ -46,5 +46,6 @@ Route::middleware('throttle:30,1')->group(function () {
     Route::prefix('event')->name('eventlist')->group(function () {
         Route::get('list', [EventController::class, 'otakuList']);
         Route::get('view/{otakuEvent:slug}', [EventController::class, 'otakuDetail']);
+        Route::post('submissions', [EventController::class, 'submission'])->middleware('throttle:5,1');
     });
 });

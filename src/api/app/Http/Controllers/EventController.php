@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\EventSubmission;
 use App\Models\OtakuEvent;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -72,5 +73,20 @@ class EventController extends Controller
         ];
 
         return response()->json($eventData);
+    }
+
+
+    public function submission(Request $request)
+    {
+
+        $data = $request->validate([
+            'name'  => ['required', 'string', 'max:255'],
+            'date'  => ['required', 'string', 'max:100'],
+            'venue' => ['required', 'string', 'max:500'],
+        ]);
+
+        EventSubmission::create($data);
+
+        return response()->json(['message' => 'Thanks!'], 201);
     }
 }

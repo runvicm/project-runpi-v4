@@ -1,5 +1,5 @@
 import React from 'react';
-import { Outlet } from 'react-router';
+import { Link, Outlet } from 'react-router';
 
 export default function Layout() {
   return (
@@ -8,9 +8,9 @@ export default function Layout() {
         <div className="flex-1 text-lg font-semibold tracking-tight">
           Event List
         </div>
-        <a className="btn btn-sm btn-outline" href="#">
+        <Link className="btn btn-sm btn-outline" to="/events/submissions">
           + Submit an event
-        </a>
+        </Link>
       </header>
       <main>
         <Outlet />
