@@ -29,21 +29,21 @@ Route::get('/', function () {
 Route::middleware('throttle:30,1')->group(function () {
 
     // ======== Homepage ========
-    Route::prefix('homepage')->name('homepage.devlog')->group(function () {
+    Route::prefix('homepage')->group(function () {
         Route::get('devlog', [HomepageController::class, 'devlog']);
     });
 
     // ======== Devlog ========
-    Route::prefix('devlog')->name('devlog')->group(function () {
+    Route::prefix('devlog')->group(function () {
         Route::get('status', [DevlogController::class, 'status']);
-        Route::get('entries', [DevlogController::class, 'index'])->name('entries.index');
-        Route::get('entries/{entry:slug}', [DevlogController::class, 'show'])->name('entries.show');
-        Route::get('tree', [DevlogController::class, 'tree'])->name('entries.tree');
+        Route::get('entries', [DevlogController::class, 'index']);
+        Route::get('entries/{entry:slug}', [DevlogController::class, 'show']);
+        Route::get('tree', [DevlogController::class, 'tree']);
         Route::post('entries/{entry:slug}', [DevlogController::class, 'addView']);
     });
 
 
-    Route::prefix('event')->name('eventlist')->group(function () {
+    Route::prefix('event')->group(function () {
         Route::get('list', [EventController::class, 'otakuList']);
         Route::get('view/{otakuEvent:slug}', [EventController::class, 'otakuDetail']);
         Route::post('submissions', [EventController::class, 'submission'])->middleware('throttle:5,1');
