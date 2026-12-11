@@ -74,6 +74,22 @@ export async function loader({ params }: LoaderFunctionArgs) {
   }
 }
 
+export function meta({ loaderData }: Route.MetaArgs) {
+  if (!loaderData?.otakuEvent) {
+    return [{ title: 'Event not found | Event List' }];
+  }
+  const { otakuEvent } = loaderData;
+  const dateText = EventDateText(otakuEvent.start_date, otakuEvent.end_date);
+
+  return [
+    { title: `${otakuEvent.title} | Event List` },
+    {
+      name: 'description',
+      content: `${otakuEvent.title} on ${dateText} at ${otakuEvent.venue}. Anime and cosplay event in the Philippines.`,
+    },
+  ];
+}
+
 export default function Details({ loaderData }: Route.MetaArgs) {
   const { otakuEvent } = loaderData;
 

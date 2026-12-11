@@ -21,11 +21,14 @@ export type YearGroup = { year: number; months: MonthGroup[] };
 
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: 'New React Router App' },
-    { name: 'description', content: 'Welcome to React Router!' },
+    { title: 'Event List – Anime & Cosplay Events in the Philippines' },
+    {
+      name: 'description',
+      content:
+        'Find anime and cosplay events, conventions and meetups in the Philippines.',
+    },
   ];
 }
-
 export function loader() {
   const otakulist = 'event:otaku:list';
 

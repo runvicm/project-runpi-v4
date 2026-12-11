@@ -21,11 +21,16 @@ export const links: Route.LinksFunction = () => [
     rel: "stylesheet",
     href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap",
   },
+  {
+    rel: "icon",
+    type: "image/svg+xml",
+    href: "/pr-logo.svg"
+  },
 ];
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en"  data-theme="eventlist">
+    <html lang="en" data-theme="eventlist">
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
