@@ -27,7 +27,7 @@ type OtakuEvent = {
   venue: string;
 
   price?: string;
-  ticket_link?: string;
+  ticket_url?: string;
   status: string;
   tags: string[];
 
@@ -178,9 +178,9 @@ export default function Details({ loaderData }: Route.MetaArgs) {
         </div>
 
         <div className="mt-6 flex flex-wrap gap-3">
-          {otakuEvent.ticket_link && (
+          {otakuEvent.ticket_url && (
             <a
-              href={otakuEvent.ticket_link}
+              href={otakuEvent.ticket_url}
               className="btn btn-primary w-full sm:w-auto"
             >
               Get tickets

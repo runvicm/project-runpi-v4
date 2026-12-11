@@ -96,11 +96,11 @@ export default function Home() {
           Anime x Cosplay x Games x Pop Culture · PH
         </p>
         <h1 className="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
-          Every meetup, year by year.
+          Upcoming events in the PH
         </h1>
       </section>
 
-      <Suspense fallback={<p>Loading events...</p>}>
+      <Suspense fallback={<p>Loading events...</p>}>a
         <HomeContent eventlist={eventlist} />
       </Suspense>
     </>
