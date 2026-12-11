@@ -110,6 +110,7 @@ export default function Home() {
 function HomeContent({ eventlist }: { eventlist: Promise<YearGroup[]> }) {
   const events = use(eventlist);
   const [selectedTag, setSelectedTag] = useState<string | null>(null);
+  const [selectedYear, setSelectedYear] = useState<number | null>(null);
 
   const ALL_YEARS = [
     ...new Set((events ?? []).flatMap((year) => year.year ?? [])),
@@ -128,17 +129,26 @@ function HomeContent({ eventlist }: { eventlist: Promise<YearGroup[]> }) {
   return (
     <>
       <section className="flex flex-col gap-4 pb-8">
-        <nav className="flex flex-wrap gap-2" aria-label="Years">
+        <form className="filter" aria-label="Filter by year">
+          <input
+            className="btn btn-sm btn-square rounded-full filter-reset"
+            type="reset"
+            value="×"
+            aria-label="Show all years"
+            onClick={() => setSelectedYear(null)}
+          />
           {ALL_YEARS.map((year) => (
-            <a
+            <input
               key={year}
-              className="btn btn-sm btn-outline rounded-full"
-              href={`#y${year}`}
-            >
-              {year}
-            </a>
+              className="btn btn-sm rounded-full"
+              type="radio"
+              name="year-filter"
+              aria-label={String(year)}
+              checked={selectedYear === year}
+              onChange={() => setSelectedYear(year)}
+            />
           ))}
-        </nav>
+        </form>
 
         <form className="filter" aria-label="Filter by type">
           <input
@@ -163,7 +173,7 @@ function HomeContent({ eventlist }: { eventlist: Promise<YearGroup[]> }) {
         </form>
       </section>
 
-      <EventList selectedTag={selectedTag} />
+      <EventList selectedTag={selectedTag} selectedYear={selectedYear} />
     </>
   );
 }

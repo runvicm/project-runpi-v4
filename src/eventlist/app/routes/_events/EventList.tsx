@@ -11,23 +11,18 @@ import { TagColor } from './TagColor';
 import type { YearGroup } from '../home';
 import { use } from 'react';
 
-export default function EventList({
-  selectedTag,
-}: {
+type FilterProps = {
   selectedTag?: string | null;
-}) {
+  selectedYear?: number | null;
+};
+
+export default function EventList({ selectedTag, selectedYear }: FilterProps) {
   const { eventlist } = useLoaderData<{ eventlist: Promise<YearGroup[]> }>();
   const events = use(eventlist);
   return (
     <>
       {events
-        .filter(
-          (year) =>
-            !selectedTag ||
-            year.months.some((month) =>
-              month.eventlist.some((event) => event.tags.includes(selectedTag))
-            )
-        )
+        .filter((year) => !selectedYear || year.year === selectedYear)
         .map((year) => (
           <section
             key={year.year}

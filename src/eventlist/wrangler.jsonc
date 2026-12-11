@@ -8,7 +8,7 @@
   "compatibility_date": "2026-11-23",
   "main": "./workers/app.ts",
   "vars": {
-    "VALUE_FROM_CLOUDFLARE": "Hello from Cloudflare",
+    "API_URL": "https://api.projectrunpi.com",
   },
   "observability": {
     "enabled": true,
@@ -16,7 +16,7 @@
   "upload_source_maps": true,
   "routes": [
     {
-      "pattern": "event.projectrunpi.com",
+      "pattern": "events.projectrunpi.com",
       "custom_domain": true,
       "zone_name": "projectrunpi.com",
     },
