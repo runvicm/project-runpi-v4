@@ -57,6 +57,8 @@ export function DayAndWeekday(startStr: string, endStr: string) {
   const start = parseLocalDate(startStr);
   const startDay = String(start.getDate()).padStart(2, '0');
   const startWk = start.toLocaleDateString('en-US', { weekday: 'short' });
+  const startMo = start.toLocaleDateString('en-US', { month: 'short' });
+  const startDayPlain = start.getDate();
 
   if (endStr === startStr) {
     return { day: startDay, weekday: startWk };
@@ -77,8 +79,8 @@ export function DayAndWeekday(startStr: string, endStr: string) {
   const day = sameMonth
     ? `${startDay}–${endDay}`
     : crossesYear
-      ? `${startDay} – ${endMo} ${endDayPlain}, ${end.getFullYear()}`
-      : `${startDay} – ${endMo} ${endDayPlain}`;
+      ? `${startMo} ${startDayPlain} – ${endMo} ${endDayPlain}, ${end.getFullYear()}`
+      : `${startMo} ${startDayPlain} – ${endMo} ${endDayPlain}`;
 
   return {
     day,

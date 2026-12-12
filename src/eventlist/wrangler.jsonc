@@ -4,7 +4,7 @@
  */
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "eventlist",
+  "name": "projectrunpi-eventlist",
   "compatibility_date": "2026-11-23",
   "main": "./workers/app.ts",
   "vars": {

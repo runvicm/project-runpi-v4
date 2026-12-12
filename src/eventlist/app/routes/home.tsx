@@ -100,7 +100,7 @@ export default function Home() {
         </h1>
       </section>
 
-      <Suspense fallback={<p>Loading events...</p>}>a
+      <Suspense fallback={<p>Loading events...</p>}>
         <HomeContent eventlist={eventlist} />
       </Suspense>
     </>

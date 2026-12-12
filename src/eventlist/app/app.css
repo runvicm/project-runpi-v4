@@ -1,8 +1,8 @@
-@import "tailwindcss" source(".");
+@import 'tailwindcss' source('.');
 
 @plugin "daisyui";
 @plugin "daisyui/theme" {
-  name: "eventlist";
+  name: 'eventlist';
   default: true; /* set as default */
   prefersdark: false; /* set as default dark mode (prefers-color-scheme:dark) */
   color-scheme: light; /* color of browser-provided UI */
@@ -46,8 +46,9 @@
   --noise: 0;
 }
 
-body { font-family: Inter, system-ui, sans-serif; }
-
+body {
+  font-family: Inter, system-ui, sans-serif;
+}
 
 .tag {
   display: inline-flex;
@@ -60,10 +61,11 @@ body { font-family: Inter, system-ui, sans-serif; }
   color: oklch(0.48 0.15 var(--h, 0));
   background: oklch(0.95 0.03 var(--h, 0));
 }
- 
+
 /* Event happening today / right now */
 .ev.live {
-  border-bottom-color: transparent; 
+  margin-block: 0.25rem;
+  border-bottom-color: transparent;
   margin-inline: -0.75rem;
   padding-inline: 0.75rem;
   border-radius: var(--radius-box);
