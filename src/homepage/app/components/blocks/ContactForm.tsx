@@ -1,8 +1,8 @@
-import { Button, Stack, Textarea, TextInput } from '@mantine/core'
-import { useState } from 'react';
-import { useForm } from '@mantine/form';
-import { useLoaderData } from 'react-router';
-import type { loader } from '~/routes/layout';
+import { Button, Stack, Textarea, TextInput } from "@mantine/core";
+import { useState } from "react";
+import { useForm } from "@mantine/form";
+import { useLoaderData } from "react-router";
+import type { loader } from "~/routes/layout";
 
 interface ContactFormProps {
   name: string;
@@ -19,15 +19,16 @@ export default function ContactForm() {
 
   const form = useForm<ContactFormProps>({
     initialValues: {
-      name: '',
-      email: '',
-      message: '',
-      botcheck: false,  // Honeypot
+      name: "",
+      email: "",
+      message: "",
+      botcheck: false, // Honeypot
     },
     validate: {
-      name: (value) => (value.trim().length > 0 ? null : 'Name is required'),
-      email: (value) => (/^\S+@\S+$/.test(value) ? null : 'Invalid email'),
-      message: (value) => (value.trim().length > 0 ? null : 'Message is required'),
+      name: (value) => (value.trim().length > 0 ? null : "Name is required"),
+      email: (value) => (/^\S+@\S+$/.test(value) ? null : "Invalid email"),
+      message: (value) =>
+        value.trim().length > 0 ? null : "Message is required",
     },
   });
 
@@ -36,17 +37,16 @@ export default function ContactForm() {
 
     // Preventy bot for sending
     if (values.botcheck) {
-      console.log('Aha! a bot bot');
-      return; 
+      console.log("Aha! a bot bot");
+      return;
     }
 
     //  Prepare the value to be send
     const formData = new FormData();
-    formData.append("access_key", key ); 
+    formData.append("access_key", key);
     formData.append("name", values.name);
     formData.append("email", values.email);
     formData.append("message", values.message);
-    
 
     try {
       const response = await fetch("https://api.web3forms.com/submit", {
@@ -56,7 +56,7 @@ export default function ContactForm() {
 
       if (response.ok) {
         setIsSuccess(true);
-        form.reset(); 
+        form.reset();
       } else {
         console.error("Submission failed");
       }
@@ -67,46 +67,62 @@ export default function ContactForm() {
     }
   };
 
-
   return (
     <form onSubmit={form.onSubmit(handleSubmit)}>
       <Stack gap="md">
-        <input 
-          type="checkbox" 
-          style={{ display: 'none' }} 
-          {...form.getInputProps('botcheck', { type: 'checkbox' })}
+        <input
+          type="checkbox"
+          style={{ display: "none" }}
+          {...form.getInputProps("botcheck", { type: "checkbox" })}
         />
-        <TextInput 
-          placeholder="Your name" 
-          radius="md" 
-          styles={{ input: { backgroundColor: '#1e293b', border: 'none', color: 'white' } }}
-          {...form.getInputProps('name')}
+        <TextInput
+          placeholder="Your name"
+          radius="md"
+          styles={{
+            input: {
+              backgroundColor: "#1e293b",
+              border: "none",
+              color: "white",
+            },
+          }}
+          {...form.getInputProps("name")}
         />
-        <TextInput 
-          placeholder="Your email" 
-          radius="md" 
-          styles={{ input: { backgroundColor: '#1e293b', border: 'none', color: 'white' } }}
-          {...form.getInputProps('email')}
-          
+        <TextInput
+          placeholder="Your email"
+          radius="md"
+          styles={{
+            input: {
+              backgroundColor: "#1e293b",
+              border: "none",
+              color: "white",
+            },
+          }}
+          {...form.getInputProps("email")}
         />
-        <Textarea 
-          placeholder="Your message..." 
-          radius="md" 
+        <Textarea
+          placeholder="Your message..."
+          radius="md"
           minRows={3}
-          styles={{ input: { backgroundColor: '#1e293b', border: 'none', color: 'white' } }}
-          {...form.getInputProps('message')}
+          styles={{
+            input: {
+              backgroundColor: "#1e293b",
+              border: "none",
+              color: "white",
+            },
+          }}
+          {...form.getInputProps("message")}
         />
         <Button
           type="submit"
           color="teal.6"
           radius="md"
           fullWidth
-          loading={isSubmitting} 
+          loading={isSubmitting}
           disabled={isSuccess}
         >
-          {isSuccess ? 'Sent Successfully!' : 'Send Message'}
+          {isSuccess ? "Sent Successfully!" : "Send Message"}
         </Button>
       </Stack>
     </form>
-  )
+  );
 }
