@@ -9,7 +9,7 @@ export function meta() {
   return createMeta({
     title: `${SITE_CONFIG.title} - Homepage`,
     description: `${OG_DESCRIPTION}`,
-    type: "website"
+    type: "website",
   });
 }
 
@@ -48,9 +48,7 @@ export function loader() {
   return { devlogs };
 }
 
-
 export default function Home() {
-
   return (
     <>
       <Hero />

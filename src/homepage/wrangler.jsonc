@@ -9,6 +9,7 @@
   "main": "./workers/app.ts",
   "vars": {
     "API_URL": "https://api.projectrunpi.com",
+    "WEB3FORMS_KEY": "2fe177b3-2bcc-4a93-8c42-e9710c8b2af6",
   },
   "observability": {
     "enabled": true,

@@ -5,23 +5,29 @@ import {
   Outlet,
   Scripts,
   ScrollRestoration,
+  useLocation,
 } from "react-router";
 
 import type { Route } from "./+types/root";
-import '@mantine/core/styles.css';
-import "./styles/app.css";            // Main CSS
-import { ColorSchemeScript, MantineProvider, mantineHtmlProps } from '@mantine/core';
+import "@mantine/core/styles.css";
+import "./styles/app.css"; // Main CSS
+import {
+  ColorSchemeScript,
+  MantineProvider,
+  mantineHtmlProps,
+} from "@mantine/core";
 
 export const links: Route.LinksFunction = () => [
   // Favicon
   {
-    rel:"icon",
+    rel: "icon",
     type: "image/svg+xml",
-    href: "/pr-logo.svg"
-  }
+    href: "/pr-logo.svg",
+  },
 ];
 
 export function Layout({ children }: { children: React.ReactNode }) {
+  const { pathname } = useLocation();
   return (
     <html lang="en" {...mantineHtmlProps}>
       <head>
@@ -29,12 +35,14 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <ColorSchemeScript />
         <Meta />
+        <meta
+          property="og:url"
+          content={`https://projectrunpi.com${pathname}`}
+        />
         <Links />
       </head>
       <body>
-        <MantineProvider>
-          {children}
-        </MantineProvider>
+        <MantineProvider>{children}</MantineProvider>
         <ScrollRestoration />
         <Scripts />
       </body>

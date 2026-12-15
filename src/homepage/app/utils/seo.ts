@@ -1,19 +1,19 @@
 import type { MetaDescriptor } from "react-router";
+const DEFAULT_OG_IMAGE = "https://projectrunpi.com/assets/og-image.png";
 
 interface SeoProps {
   title: string;
   description: string;
   image?: string;
-  type?: "website" | "article" | "profile" | (string & {})
+  type?: "website" | "article" | "profile" | (string & {});
 }
 
 export function createMeta({
   title,
   description,
-  image = "https://example.com",
-  type = "website"
+  image = DEFAULT_OG_IMAGE,
+  type = "website",
 }: SeoProps): MetaDescriptor[] {
-
   return [
     { title },
     { name: "description", content: description },
@@ -26,5 +26,4 @@ export function createMeta({
     { name: "twitter:description", content: description },
     { name: "twitter:image", content: image },
   ];
-
 }
