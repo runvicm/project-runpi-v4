@@ -13,6 +13,7 @@ class EventController extends Controller
     {
         $otakuList = OtakuEvent::with('tags')
             ->where('status', 'active')
+            ->whereDate('end_date', '>=', today())
             ->orderBy('start_date')
             ->get()
             ->groupBy(fn($e) => Carbon::parse($e->start_date)->format('Y'))
